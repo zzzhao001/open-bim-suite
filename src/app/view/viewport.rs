@@ -280,7 +280,7 @@ impl App {
                 .height(Fill)
             });
         // the zero point of each model, over everything it could hide behind
-        let zero_points = (overlay.is_none() && !clean).then(|| self.zero_points()).filter(|marks| !marks.is_empty()).map(|marks| {
+        let zero_points = (false && overlay.is_none() && !clean).then(|| self.zero_points()).filter(|marks| !marks.is_empty()).map(|marks| {
             canvas(origin::ZeroPoints { marks, view_proj: self.camera.view_proj(self.aspect()), ink: p.text, fill: p.surface, accent: p.accent })
                 .width(Fill)
                 .height(Fill)
